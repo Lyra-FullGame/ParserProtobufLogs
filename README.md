@@ -1,0 +1,174 @@
+# ProtoParser — RingBufferLog to Pandas
+
+A Python utility to parse Unreal Engine style `RingBufferLog` protobuf binary files, extract events and packet data, flatten nested structures, and convert them into **pandas DataFrames** for easy analysis.
+
+---
+
+## Table of Contents
+
+- [Installation](#installation)  
+- [Usage](#usage)  
+  - [Load a binary log](#load-a-binary-log)  
+  - [Available Parsing Modes](#available-parsing-modes)  
+  - [Flattening Nested Bunches](#flattening-nested-bunches)  
+  - [Filtered Bunches](#filtered-bunches)  
+- [Extending the Parser](#extending-the-parser)  
+- [Examples](#examples)  
+- [Command-Line Interface (CLI)](#command-line-interface-cli)  
+- [Requirements](#requirements)  
+- [License](#license)  
+
+---
+
+## Installation
+
+1. Compile your protobuf file (`lyragame.proto`) to Python:
+```
+protoc --python_out=. lyragame.proto
+```
+2. Install Python dependencies:
+```
+pip install pandas protobuf
+```
+3. Place the generated `lyragame_pb2.py` in the same folder as the parser module.
+
+---
+
+## Usage
+
+### Load a binary log
+
+
+---
+
+### Available Parsing Modes
+
+You can select what to extract with the `mode` argument:
+
+| Mode | Description |
+|------|------------|
+| `events_all` | All GameEvent entries |
+| `packets_all` | All packets |
+| `events_basic` | Movement, Weapon, Health events |
+| `events_cheat` | Cheat events only |
+| `event_movement` | Movement events only |
+| `event_weapon` | WeaponFired events only |
+| `event_health` | HealthUpdate events only |
+| `packet_header` | Packet headers only |
+| `packet_notification_header` | Notification headers from packets |
+| `packet_connection_error` | ConnectionError from packets |
+| `packet_bunches` | Flattened `bunches` inside packets |
+| `packet_bunches_filtered:<rule>` | Flattened `bunches` with a filter rule (e.g., `bopen=True`) |
+
+---
+
+### Flattening Nested Bunches
+
+Each packet may contain multiple `bunches`. The utility can flatten them so **one row per bunch**:
+```
+df_bunches = parser.to_dataframe("packet_bunches")
+```
+
+
+Example columns:
+```
+ts | ind | frame | bunch_bopen | bunch_bclose | bunch_name | bunch_index
+```
+
+---
+
+### Filtered Bunches
+
+You can filter bunches based on field values:
+
+#### Only bunches where bopen=True
+```
+df_filtered = parser.to_dataframe("packet_bunches_filtered:bopen=True")
+```
+#### Only bunches for PlayerA
+```
+df_filtered = parser.to_dataframe("packet_bunches_filtered:name=PlayerA")
+```
+
+
+*(Future extension: support multiple filters, comparison operators, partial string matches)*
+
+---
+
+## Extending the Parser
+
+- **Add new event filters:** Just add more `event_type` in `to_dataframe()`.  
+- **Add new packet filters:** Extend the `packet_*` modes.  
+- **Flatten nested messages:** Use `pandas.json_normalize` on payloads to expand nested fields into separate columns:
+
+```
+import pandas as pd
+
+df = parser.to_dataframe("events_basic")
+df_payload = pd.json_normalize(df["payload"])
+df = pd.concat([df.drop(columns=["payload"]), df_payload], axis=1)
+```
+
+
+---
+
+## Examples
+
+All events
+```
+df_all_events = parser.to_dataframe("events_all")
+```
+Only cheat events
+```
+df_cheat = parser.to_dataframe("events_cheat")
+```
+Only movement events
+```
+df_move = parser.to_dataframe("event_movement")
+```
+All packets
+```
+df_packets = parser.to_dataframe("packets_all")
+```
+Flatten all bunches
+```
+df_bunches = parser.to_dataframe("packet_bunches")
+```
+Filtered bunches: only open bunches
+```
+df_filtered = parser.to_dataframe("packet_bunches_filtered:bopen=True")
+```
+---
+
+## Command-Line Interface (CLI)
+
+You can also run the parser from the command line if a CLI script is added:
+
+```
+python parse_log.py <binary_file> --mode <mode> --output <csv_file>
+```
+Example:
+Flatten all bunches into CSV
+```
+python parse_log.py ringbuffer_log.bin --mode packet_bunches --output bunches.csv
+```
+Filtered bunches
+```
+python parse_log.py ringbuffer_log.bin --mode packet_bunches_filtered:bopen=True --output bunches_open.csv
+```
+
+---
+
+## Requirements
+
+- Python ≥ 3.8  
+- `protobuf`  
+- `pandas`  
+
+Install via:
+```
+pip install protobuf pandas
+```
+
+---
+
