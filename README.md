@@ -197,15 +197,15 @@ df_filtered = parser.to_dataframe("packet_bunches_filtered:bopen=True")
 
 ## Command-Line Interface (CLI)
 
-You can also run the parser from the command line if a CLI script is added:
+You can also run the parser from the command line, from the parent folder:
 
 ```
-python parser_cli.py <binary_file> --mode <mode> --output <csv_file>
+python -m proto_parser.parser_cli <binary_file> --mode <mode> --output <csv_file>
 ```
 Example:
 Flatten all bunches into CSV
 ```
-python parser_cli.py ringbuffer_log.bin --mode packet_bunches --output bunches.csv
+python -m proto_parser.parser_cli ringbuffer_log.bin --mode packet_bunches --output bunches.csv
 ```
 <!-- Filtered bunches
 ```
