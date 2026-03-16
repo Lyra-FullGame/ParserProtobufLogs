@@ -1,6 +1,6 @@
 # ProtoParser — RingBufferLog to Pandas
 
-A Python utility to parse Unreal Engine style `RingBufferLog` protobuf binary files, extract events and packet data, flatten nested structures, and convert them into **pandas DataFrames** for easy analysis.
+A Python utility to parse Unreal Engine logs generated with the protobuffer specification that can be found under `GameLogs.proto`. The tool can convert the logs into **pandas DataFrames** , or **CSVs**.
 
 ---
 
@@ -8,16 +8,16 @@ A Python utility to parse Unreal Engine style `RingBufferLog` protobuf binary fi
 
 - [Installation](#installation)  
 - [Usage](#usage)  
-  - [Load a binary log](#load-a-binary-log)  
+  - [Direct usage of the proto structure](#direct-usage-of-the-proto-structure)  
+  - [Load a binary log to Pandas DataFrames](#load-a-binary-log-to-pandas-dataframes)  
   - [Available Parsing Modes](#available-parsing-modes)  
   - [Flattening Nested Bunches](#flattening-nested-bunches)  
-  <!-- - [Filtered Bunches](#filtered-bunches)   -->
 - [Extending the Parser](#extending-the-parser)  
 - [Examples](#examples)  
 - [Command-Line Interface (CLI)](#command-line-interface-cli)  
+  - [Saving output to CSV](#saving-output-to-csv)  
 - [Requirements](#requirements)  
-- [License](#license)  
-
+- [License](#license)
 ---
 
 ## Installation
@@ -29,6 +29,44 @@ pip install pandas protobuf
 ```
 
 ## Usage
+
+### Direct usage of the structure defined in the speecification
+
+1) import 
+
+```
+from proto_parser import GameLogs_pb2 as pb
+```
+
+Make sure it is in the import path. You can add the module path to the import path with: 
+```
+import sys, os
+sys.path.append(os.path.abspath("../"))
+```
+
+
+2) load from a file
+
+```
+path = "path/to/protobuf/logs.bin"
+bufferLogs = pb.RingBufferLog()
+
+with open(path, "rb") as f:
+    bufferLogs.ParseFromString(f.read())
+```
+
+3) Manipulate the data structure of the proto
+
+Example:
+
+```
+for entry in bufferLogs.entries:
+  if entry.HasField("event") and entry.event.WhichOneof("payload") == "cheat":
+    cheat_event = entry.event.cheat
+    print("Cheat activated: ", cheat_event)
+```
+
+
 
 ### Load a binary log to python dataframes
 
@@ -54,6 +92,7 @@ It is also possible to apply a filter to the logs loaded (see below).
 
 
 ---
+
 
 ### Available Parsing Modes
 

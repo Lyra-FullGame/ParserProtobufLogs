@@ -2,7 +2,7 @@ import argparse
 import pandas as pd
 from typing import List, Dict, Any
 import GameLogs_pb2 as pb
-from parser_utils import RingBufferParser  # assuming your parser code above is in parser_utils.py
+from parser_utils import RingBufferParser  
 
 
 def main():
