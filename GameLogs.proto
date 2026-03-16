@@ -23,6 +23,7 @@ message LogEntry {
 message Player {
   uint32 id = 1;
   string name = 2;
+  string ip_port = 3;
 }
 
 message GameEvent {
@@ -37,12 +38,18 @@ message GameEvent {
         CheatEvent cheat = 4;
         Player new_player = 5;
         Address new_address = 6;
+        Phase phase_event = 7;
     }
 
-    google.protobuf.Timestamp ts = 7;  // timestamp
-    int32 ind = 8;     // index in buffer
-    int32 frame = 9;   // frame counter
+    google.protobuf.Timestamp ts = 8;  // timestamp
+    int32 ind = 9;     // index in buffer
+    int32 frame = 10;   // frame counter
 } 
+
+message Phase {
+    string phase_name = 1;       // Name of the phase
+    optional bool start = 2;    // Starting or ending phase
+}
 
 message Movement {
   int32 player_id = 1;
@@ -74,10 +81,10 @@ message CheatEvent {
     int32 cheater_id = 1;
     int32 target_id = 2;
     string type = 3;
-    bool start = 4;
+    optional bool start = 4; // using optional to force to set to either true or false (otherwise protobuf only set when false)
     float dur = 5;
     int32 out = 6;          // outgoing loss
-    int32 in = 7;           // incoming loss
+    int32 in_ = 7;           // incoming loss, don' use in for analysis in python (as in is a keyword in python)
 }
 
 message StringLog {
@@ -110,7 +117,9 @@ message Packet {
     google.protobuf.Timestamp ts = 1;              // timestamp packet reception
     int32 ind = 2;              // index in buffer
     int32 frame = 3;            // frame counter
-    bool outgoing = 8;         // incoming or outgoing
+    bool outgoing = 8;         // outgoing packet
+    optional bool incoming = 9;         // incoming packet
+
 
     bytes hash_data = 4;    // hash of the packet data
 
@@ -118,7 +127,7 @@ message Packet {
     optional Notification notification = 6;
     repeated Bunch bunches = 7;
 
-    optional ConnectionError connection_error = 9;
+    optional ConnectionError connection_error = 10;
 }
 
 message Header {
@@ -129,8 +138,9 @@ message Header {
 message HeaderIDs {
     uint32 sessionid = 1;
     uint32 clientid = 2;
-    int32 ipaddress = 3;
+    int32 ipaddress = 3;    // if incoming, the IP address of the sender, else the IP address of the receiver
     bytes hash_data = 4;    // hash of the packet data
+    string stringaddress = 5;
 }
 
 message HeaderHandshake {
@@ -143,15 +153,15 @@ message HeaderHandshake {
 }
 
 message Notification {
-    optional NotificationHeader header = 1;
-    optional ExtraInfoNotificationHeader extra_info_header = 2;
-    optional ServerFrameTime server_frame_time = 3;
-}
-
-message NotificationHeader {
-    string type = 1;    
+    // Notification Header information
+    string type = 1;
     int32 seq = 2;             // Sequence Number
     int32 acked_seq = 3;        // AckedSeq Number
+    string address = 4;     // ip address
+
+    // below extra optional fields
+    optional ExtraInfoNotificationHeader extra_info_header = 5;
+    optional ServerFrameTime server_frame_time = 6;
 }
 
 message ExtraInfoNotificationHeader {

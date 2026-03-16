@@ -15,7 +15,7 @@ _sym_db = _symbol_database.Default()
 from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x0eGameLogs.proto\x12\x08lyragame\x1a\x1fgoogle/protobuf/timestamp.proto\"b\n\rRingBufferLog\x12\x10\n\x08\x63\x61pacity\x18\x01 \x01(\x05\x12\x0c\n\x04head\x18\x02 \x01(\x05\x12\x0c\n\x04tail\x18\x03 \x01(\x05\x12#\n\x07\x65ntries\x18\x04 \x03(\x0b\x32\x12.lyragame.LogEntry\"\x8c\x01\n\x08LogEntry\x12\"\n\x06packet\x18\x01 \x01(\x0b\x32\x10.lyragame.PacketH\x00\x12$\n\x05\x65vent\x18\x02 \x01(\x0b\x32\x13.lyragame.GameEventH\x00\x12-\n\x0cnetwork_stat\x18\x03 \x01(\x0b\x32\x15.lyragame.NetworkStatH\x00\x42\x07\n\x05\x65ntry\"\"\n\x06Player\x12\n\n\x02id\x18\x01 \x01(\r\x12\x0c\n\x04name\x18\x02 \x01(\t\"\xce\x02\n\tGameEvent\x12&\n\x08movement\x18\x01 \x01(\x0b\x32\x12.lyragame.MovementH\x00\x12\'\n\x06weapon\x18\x02 \x01(\x0b\x32\x15.lyragame.WeaponFiredH\x00\x12(\n\x06health\x18\x03 \x01(\x0b\x32\x16.lyragame.HealthUpdateH\x00\x12%\n\x05\x63heat\x18\x04 \x01(\x0b\x32\x14.lyragame.CheatEventH\x00\x12&\n\nnew_player\x18\x05 \x01(\x0b\x32\x10.lyragame.PlayerH\x00\x12(\n\x0bnew_address\x18\x06 \x01(\x0b\x32\x11.lyragame.AddressH\x00\x12&\n\x02ts\x18\x07 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x0b\n\x03ind\x18\x08 \x01(\x05\x12\r\n\x05\x66rame\x18\t \x01(\x05\x42\t\n\x07payload\"D\n\x08Movement\x12\x11\n\tplayer_id\x18\x01 \x01(\x05\x12\n\n\x02\x64S\x18\x02 \x01(\x02\x12\x0b\n\x03old\x18\x03 \x03(\x02\x12\x0c\n\x04new_\x18\x04 \x03(\x02\"\xa4\x01\n\x0bWeaponFired\x12\x11\n\tplayer_id\x18\x01 \x01(\x05\x12\n\n\x02ot\x18\x02 \x01(\x08\x12(\n\x04time\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x0c\n\x04\x64ist\x18\x04 \x01(\x02\x12\x11\n\ttarget_id\x18\x05 \x01(\x05\x12\x0c\n\x04\x62one\x18\x06 \x01(\t\x12\r\n\x05\x62lind\x18\x07 \x01(\x08\x12\x0e\n\x06weapon\x18\x08 \x01(\t\"<\n\x0cHealthUpdate\x12\x11\n\tplayer_id\x18\x01 \x01(\x05\x12\x0b\n\x03old\x18\x02 \x01(\x05\x12\x0c\n\x04new_\x18\x03 \x01(\x05\"v\n\nCheatEvent\x12\x12\n\ncheater_id\x18\x01 \x01(\x05\x12\x11\n\ttarget_id\x18\x02 \x01(\x05\x12\x0c\n\x04type\x18\x03 \x01(\t\x12\r\n\x05start\x18\x04 \x01(\x08\x12\x0b\n\x03\x64ur\x18\x05 \x01(\x02\x12\x0b\n\x03out\x18\x06 \x01(\x05\x12\n\n\x02in\x18\x07 \x01(\x05\"\x18\n\tStringLog\x12\x0b\n\x03log\x18\x01 \x01(\t\"d\n\x11RingBufferPackets\x12\x10\n\x08\x63\x61pacity\x18\x01 \x01(\x05\x12\x0c\n\x04head\x18\x02 \x01(\x05\x12\x0c\n\x04tail\x18\x03 \x01(\x05\x12!\n\x07packets\x18\x04 \x03(\x0b\x32\x10.lyragame.Packet\"!\n\x07\x41\x64\x64ress\x12\n\n\x02id\x18\x01 \x01(\r\x12\n\n\x02ip\x18\x02 \x01(\t\"\x8f\x01\n\x0bNetworkStat\x12&\n\x02ts\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x0b\n\x03ind\x18\x02 \x01(\x05\x12\r\n\x05\x66rame\x18\x03 \x01(\x05\x12\x0c\n\x04ping\x18\x04 \x01(\x02\x12\x17\n\x0f\x65ngine_udp_ping\x18\x05 \x01(\x02\x12\x15\n\rsys_icmp_ping\x18\x06 \x01(\x02\"\xd8\x02\n\x06Packet\x12&\n\x02ts\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x0b\n\x03ind\x18\x02 \x01(\x05\x12\r\n\x05\x66rame\x18\x03 \x01(\x05\x12\x10\n\x08outgoing\x18\x08 \x01(\x08\x12\x11\n\thash_data\x18\x04 \x01(\x0c\x12%\n\x06header\x18\x05 \x01(\x0b\x32\x10.lyragame.HeaderH\x00\x88\x01\x01\x12\x31\n\x0cnotification\x18\x06 \x01(\x0b\x32\x16.lyragame.NotificationH\x01\x88\x01\x01\x12 \n\x07\x62unches\x18\x07 \x03(\x0b\x32\x0f.lyragame.Bunch\x12\x38\n\x10\x63onnection_error\x18\t \x01(\x0b\x32\x19.lyragame.ConnectionErrorH\x02\x88\x01\x01\x42\t\n\x07_headerB\x0f\n\r_notificationB\x13\n\x11_connection_error\"x\n\x06Header\x12%\n\x03ids\x18\x01 \x01(\x0b\x32\x13.lyragame.HeaderIDsH\x00\x88\x01\x01\x12\x31\n\thandshake\x18\x02 \x01(\x0b\x32\x19.lyragame.HeaderHandshakeH\x01\x88\x01\x01\x42\x06\n\x04_idsB\x0c\n\n_handshake\"V\n\tHeaderIDs\x12\x11\n\tsessionid\x18\x01 \x01(\r\x12\x10\n\x08\x63lientid\x18\x02 \x01(\r\x12\x11\n\tipaddress\x18\x03 \x01(\x05\x12\x11\n\thash_data\x18\x04 \x01(\x0c\"\x9c\x01\n\x0fHeaderHandshake\x12\x13\n\x0bpacket_type\x18\x01 \x01(\x05\x12\x19\n\x11sent_packet_count\x18\x02 \x01(\x05\x12\x0f\n\x07restart\x18\x03 \x01(\x08\x12\x10\n\x08secretid\x18\x04 \x01(\x03\x12&\n\x02ts\x18\x05 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x0e\n\x06\x63ookie\x18\x06 \x01(\t\"\xfa\x01\n\x0cNotification\x12\x31\n\x06header\x18\x01 \x01(\x0b\x32\x1c.lyragame.NotificationHeaderH\x00\x88\x01\x01\x12\x45\n\x11\x65xtra_info_header\x18\x02 \x01(\x0b\x32%.lyragame.ExtraInfoNotificationHeaderH\x01\x88\x01\x01\x12\x39\n\x11server_frame_time\x18\x03 \x01(\x0b\x32\x19.lyragame.ServerFrameTimeH\x02\x88\x01\x01\x42\t\n\x07_headerB\x14\n\x12_extra_info_headerB\x14\n\x12_server_frame_time\"B\n\x12NotificationHeader\x12\x0c\n\x04type\x18\x01 \x01(\t\x12\x0b\n\x03seq\x18\x02 \x01(\x05\x12\x11\n\tacked_seq\x18\x03 \x01(\x05\"A\n\x1b\x45xtraInfoNotificationHeader\x12\x0c\n\x04type\x18\x01 \x01(\t\x12\x14\n\x0cjitter_clock\x18\x02 \x01(\x05\".\n\x0fServerFrameTime\x12\x0c\n\x04type\x18\x01 \x01(\t\x12\r\n\x05srvft\x18\x02 \x01(\x05\"\x84\x04\n\x05\x42unch\x12:\n\x13\x62unch_actor_channel\x18\x01 \x01(\x0b\x32\x1b.lyragame.BunchActorChannelH\x00\x12\x33\n\x0f\x63ontrol_channel\x18\x02 \x01(\x0b\x32\x18.lyragame.ControlChannelH\x00\x12\x36\n\x11movement_srv_rcvd\x18\x03 \x01(\x0b\x32\x19.lyragame.MovementSrvRcvdH\x00\x12@\n\x16movement_inv_timestamp\x18\x04 \x01(\x0b\x32\x1e.lyragame.MovementInvTimestampH\x00\x12\x36\n\x11rpc_function_name\x18\x05 \x01(\x0b\x32\x19.lyragame.RPCFunctionNameH\x00\x12\x37\n\x11received_property\x18\x06 \x01(\x0b\x32\x1a.lyragame.ReceivedPropertyH\x00\x12\x36\n\x11invalid_rep_field\x18\x07 \x01(\x0b\x32\x19.lyragame.InvalidRepFieldH\x00\x12-\n\x0creceived_rpc\x18\x08 \x01(\x0b\x32\x15.lyragame.ReceivedRPCH\x00\x12-\n\x0c\x61\x62ility_fail\x18\t \x01(\x0b\x32\x15.lyragame.AbilityFailH\x00\x42\t\n\x07payload\"\xac\x01\n\x11\x42unchActorChannel\x12\r\n\x05\x62open\x18\x01 \x01(\x08\x12\x0e\n\x06\x62\x63lose\x18\x02 \x01(\x08\x12\x11\n\tbreliable\x18\x03 \x01(\x08\x12\x10\n\x08\x62partial\x18\x04 \x01(\x08\x12\x18\n\x10\x62partial_initial\x18\x05 \x01(\x08\x12\x16\n\x0e\x62partial_final\x18\x06 \x01(\x08\x12\x12\n\nactor_name\x18\x07 \x01(\t\x12\r\n\x05index\x18\x08 \x01(\x05\"3\n\x0e\x43ontrolChannel\x12\x0c\n\x04type\x18\x01 \x01(\t\x12\x13\n\x0bmessagetype\x18\x02 \x01(\t\"\x8f\x01\n\x0fMovementSrvRcvd\x12\x0c\n\x04type\x18\x01 \x01(\t\x12\'\n\x03tsc\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\r\n\x05\x61\x63\x63\x65l\x18\x03 \x01(\t\x12\x10\n\x08velocity\x18\x04 \x01(\t\x12\x0b\n\x03loc\x18\x05 \x01(\t\x12\x0b\n\x03rot\x18\x06 \x01(\t\x12\n\n\x02\x64t\x18\x07 \x01(\x02\"\x8e\x01\n\x14MovementInvTimestamp\x12\x0c\n\x04type\x18\x01 \x01(\t\x12\'\n\x03tsc\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12)\n\x05tssrv\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x14\n\x0c\x63haracter_id\x18\x04 \x01(\x05\"-\n\x0fRPCFunctionName\x12\x0c\n\x04type\x18\x01 \x01(\t\x12\x0c\n\x04\x66unc\x18\x02 \x01(\t\";\n\x10ReceivedProperty\x12\x0c\n\x04type\x18\x01 \x01(\t\x12\x0b\n\x03obj\x18\x02 \x01(\t\x12\x0c\n\x04\x66unc\x18\x03 \x01(\t\"\x1e\n\x0fInvalidRepField\x12\x0b\n\x03obj\x18\x01 \x01(\t\"\x8d\x01\n\x0bReceivedRPC\x12\x0c\n\x04type\x18\x01 \x01(\t\x12\x0c\n\x04\x66unc\x18\x02 \x01(\t\x12\x0b\n\x03obj\x18\x03 \x01(\t\x12\x0f\n\x07\x64\x65layed\x18\x04 \x01(\x08\x12\x11\n\tparms_nbr\x18\x05 \x01(\x05\x12\x12\n\nparms_size\x18\x06 \x01(\x05\x12\x0e\n\x06handle\x18\x07 \x01(\x05\x12\r\n\x05input\x18\x08 \x01(\x08\"<\n\x0b\x41\x62ilityFail\x12\x0c\n\x04type\x18\x01 \x01(\t\x12\x0f\n\x07\x61\x62ility\x18\x02 \x01(\t\x12\x0e\n\x06reason\x18\x03 \x01(\t\";\n\x0f\x43onnectionError\x12\x0c\n\x04type\x18\x01 \x01(\t\x12\x0b\n\x03\x65rr\x18\x02 \x01(\x05\x12\r\n\x05\x66\x61tal\x18\x03 \x01(\x08\x62\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x0eGameLogs.proto\x12\x08lyragame\x1a\x1fgoogle/protobuf/timestamp.proto\"b\n\rRingBufferLog\x12\x10\n\x08\x63\x61pacity\x18\x01 \x01(\x05\x12\x0c\n\x04head\x18\x02 \x01(\x05\x12\x0c\n\x04tail\x18\x03 \x01(\x05\x12#\n\x07\x65ntries\x18\x04 \x03(\x0b\x32\x12.lyragame.LogEntry\"\x8c\x01\n\x08LogEntry\x12\"\n\x06packet\x18\x01 \x01(\x0b\x32\x10.lyragame.PacketH\x00\x12$\n\x05\x65vent\x18\x02 \x01(\x0b\x32\x13.lyragame.GameEventH\x00\x12-\n\x0cnetwork_stat\x18\x03 \x01(\x0b\x32\x15.lyragame.NetworkStatH\x00\x42\x07\n\x05\x65ntry\"3\n\x06Player\x12\n\n\x02id\x18\x01 \x01(\r\x12\x0c\n\x04name\x18\x02 \x01(\t\x12\x0f\n\x07ip_port\x18\x03 \x01(\t\"\xf6\x02\n\tGameEvent\x12&\n\x08movement\x18\x01 \x01(\x0b\x32\x12.lyragame.MovementH\x00\x12\'\n\x06weapon\x18\x02 \x01(\x0b\x32\x15.lyragame.WeaponFiredH\x00\x12(\n\x06health\x18\x03 \x01(\x0b\x32\x16.lyragame.HealthUpdateH\x00\x12%\n\x05\x63heat\x18\x04 \x01(\x0b\x32\x14.lyragame.CheatEventH\x00\x12&\n\nnew_player\x18\x05 \x01(\x0b\x32\x10.lyragame.PlayerH\x00\x12(\n\x0bnew_address\x18\x06 \x01(\x0b\x32\x11.lyragame.AddressH\x00\x12&\n\x0bphase_event\x18\x07 \x01(\x0b\x32\x0f.lyragame.PhaseH\x00\x12&\n\x02ts\x18\x08 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x0b\n\x03ind\x18\t \x01(\x05\x12\r\n\x05\x66rame\x18\n \x01(\x05\x42\t\n\x07payload\"9\n\x05Phase\x12\x12\n\nphase_name\x18\x01 \x01(\t\x12\x12\n\x05start\x18\x02 \x01(\x08H\x00\x88\x01\x01\x42\x08\n\x06_start\"D\n\x08Movement\x12\x11\n\tplayer_id\x18\x01 \x01(\x05\x12\n\n\x02\x64S\x18\x02 \x01(\x02\x12\x0b\n\x03old\x18\x03 \x03(\x02\x12\x0c\n\x04new_\x18\x04 \x03(\x02\"\xa4\x01\n\x0bWeaponFired\x12\x11\n\tplayer_id\x18\x01 \x01(\x05\x12\n\n\x02ot\x18\x02 \x01(\x08\x12(\n\x04time\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x0c\n\x04\x64ist\x18\x04 \x01(\x02\x12\x11\n\ttarget_id\x18\x05 \x01(\x05\x12\x0c\n\x04\x62one\x18\x06 \x01(\t\x12\r\n\x05\x62lind\x18\x07 \x01(\x08\x12\x0e\n\x06weapon\x18\x08 \x01(\t\"<\n\x0cHealthUpdate\x12\x11\n\tplayer_id\x18\x01 \x01(\x05\x12\x0b\n\x03old\x18\x02 \x01(\x05\x12\x0c\n\x04new_\x18\x03 \x01(\x05\"\x86\x01\n\nCheatEvent\x12\x12\n\ncheater_id\x18\x01 \x01(\x05\x12\x11\n\ttarget_id\x18\x02 \x01(\x05\x12\x0c\n\x04type\x18\x03 \x01(\t\x12\x12\n\x05start\x18\x04 \x01(\x08H\x00\x88\x01\x01\x12\x0b\n\x03\x64ur\x18\x05 \x01(\x02\x12\x0b\n\x03out\x18\x06 \x01(\x05\x12\x0b\n\x03in_\x18\x07 \x01(\x05\x42\x08\n\x06_start\"\x18\n\tStringLog\x12\x0b\n\x03log\x18\x01 \x01(\t\"d\n\x11RingBufferPackets\x12\x10\n\x08\x63\x61pacity\x18\x01 \x01(\x05\x12\x0c\n\x04head\x18\x02 \x01(\x05\x12\x0c\n\x04tail\x18\x03 \x01(\x05\x12!\n\x07packets\x18\x04 \x03(\x0b\x32\x10.lyragame.Packet\"!\n\x07\x41\x64\x64ress\x12\n\n\x02id\x18\x01 \x01(\r\x12\n\n\x02ip\x18\x02 \x01(\t\"\x8f\x01\n\x0bNetworkStat\x12&\n\x02ts\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x0b\n\x03ind\x18\x02 \x01(\x05\x12\r\n\x05\x66rame\x18\x03 \x01(\x05\x12\x0c\n\x04ping\x18\x04 \x01(\x02\x12\x17\n\x0f\x65ngine_udp_ping\x18\x05 \x01(\x02\x12\x15\n\rsys_icmp_ping\x18\x06 \x01(\x02\"\xfc\x02\n\x06Packet\x12&\n\x02ts\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x0b\n\x03ind\x18\x02 \x01(\x05\x12\r\n\x05\x66rame\x18\x03 \x01(\x05\x12\x10\n\x08outgoing\x18\x08 \x01(\x08\x12\x15\n\x08incoming\x18\t \x01(\x08H\x00\x88\x01\x01\x12\x11\n\thash_data\x18\x04 \x01(\x0c\x12%\n\x06header\x18\x05 \x01(\x0b\x32\x10.lyragame.HeaderH\x01\x88\x01\x01\x12\x31\n\x0cnotification\x18\x06 \x01(\x0b\x32\x16.lyragame.NotificationH\x02\x88\x01\x01\x12 \n\x07\x62unches\x18\x07 \x03(\x0b\x32\x0f.lyragame.Bunch\x12\x38\n\x10\x63onnection_error\x18\n \x01(\x0b\x32\x19.lyragame.ConnectionErrorH\x03\x88\x01\x01\x42\x0b\n\t_incomingB\t\n\x07_headerB\x0f\n\r_notificationB\x13\n\x11_connection_error\"x\n\x06Header\x12%\n\x03ids\x18\x01 \x01(\x0b\x32\x13.lyragame.HeaderIDsH\x00\x88\x01\x01\x12\x31\n\thandshake\x18\x02 \x01(\x0b\x32\x19.lyragame.HeaderHandshakeH\x01\x88\x01\x01\x42\x06\n\x04_idsB\x0c\n\n_handshake\"m\n\tHeaderIDs\x12\x11\n\tsessionid\x18\x01 \x01(\r\x12\x10\n\x08\x63lientid\x18\x02 \x01(\r\x12\x11\n\tipaddress\x18\x03 \x01(\x05\x12\x11\n\thash_data\x18\x04 \x01(\x0c\x12\x15\n\rstringaddress\x18\x05 \x01(\t\"\x9c\x01\n\x0fHeaderHandshake\x12\x13\n\x0bpacket_type\x18\x01 \x01(\x05\x12\x19\n\x11sent_packet_count\x18\x02 \x01(\x05\x12\x0f\n\x07restart\x18\x03 \x01(\x08\x12\x10\n\x08secretid\x18\x04 \x01(\x03\x12&\n\x02ts\x18\x05 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x0e\n\x06\x63ookie\x18\x06 \x01(\t\"\xfb\x01\n\x0cNotification\x12\x0c\n\x04type\x18\x01 \x01(\t\x12\x0b\n\x03seq\x18\x02 \x01(\x05\x12\x11\n\tacked_seq\x18\x03 \x01(\x05\x12\x0f\n\x07\x61\x64\x64ress\x18\x04 \x01(\t\x12\x45\n\x11\x65xtra_info_header\x18\x05 \x01(\x0b\x32%.lyragame.ExtraInfoNotificationHeaderH\x00\x88\x01\x01\x12\x39\n\x11server_frame_time\x18\x06 \x01(\x0b\x32\x19.lyragame.ServerFrameTimeH\x01\x88\x01\x01\x42\x14\n\x12_extra_info_headerB\x14\n\x12_server_frame_time\"A\n\x1b\x45xtraInfoNotificationHeader\x12\x0c\n\x04type\x18\x01 \x01(\t\x12\x14\n\x0cjitter_clock\x18\x02 \x01(\x05\".\n\x0fServerFrameTime\x12\x0c\n\x04type\x18\x01 \x01(\t\x12\r\n\x05srvft\x18\x02 \x01(\x05\"\x84\x04\n\x05\x42unch\x12:\n\x13\x62unch_actor_channel\x18\x01 \x01(\x0b\x32\x1b.lyragame.BunchActorChannelH\x00\x12\x33\n\x0f\x63ontrol_channel\x18\x02 \x01(\x0b\x32\x18.lyragame.ControlChannelH\x00\x12\x36\n\x11movement_srv_rcvd\x18\x03 \x01(\x0b\x32\x19.lyragame.MovementSrvRcvdH\x00\x12@\n\x16movement_inv_timestamp\x18\x04 \x01(\x0b\x32\x1e.lyragame.MovementInvTimestampH\x00\x12\x36\n\x11rpc_function_name\x18\x05 \x01(\x0b\x32\x19.lyragame.RPCFunctionNameH\x00\x12\x37\n\x11received_property\x18\x06 \x01(\x0b\x32\x1a.lyragame.ReceivedPropertyH\x00\x12\x36\n\x11invalid_rep_field\x18\x07 \x01(\x0b\x32\x19.lyragame.InvalidRepFieldH\x00\x12-\n\x0creceived_rpc\x18\x08 \x01(\x0b\x32\x15.lyragame.ReceivedRPCH\x00\x12-\n\x0c\x61\x62ility_fail\x18\t \x01(\x0b\x32\x15.lyragame.AbilityFailH\x00\x42\t\n\x07payload\"\xac\x01\n\x11\x42unchActorChannel\x12\r\n\x05\x62open\x18\x01 \x01(\x08\x12\x0e\n\x06\x62\x63lose\x18\x02 \x01(\x08\x12\x11\n\tbreliable\x18\x03 \x01(\x08\x12\x10\n\x08\x62partial\x18\x04 \x01(\x08\x12\x18\n\x10\x62partial_initial\x18\x05 \x01(\x08\x12\x16\n\x0e\x62partial_final\x18\x06 \x01(\x08\x12\x12\n\nactor_name\x18\x07 \x01(\t\x12\r\n\x05index\x18\x08 \x01(\x05\"3\n\x0e\x43ontrolChannel\x12\x0c\n\x04type\x18\x01 \x01(\t\x12\x13\n\x0bmessagetype\x18\x02 \x01(\t\"\x8f\x01\n\x0fMovementSrvRcvd\x12\x0c\n\x04type\x18\x01 \x01(\t\x12\'\n\x03tsc\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\r\n\x05\x61\x63\x63\x65l\x18\x03 \x01(\t\x12\x10\n\x08velocity\x18\x04 \x01(\t\x12\x0b\n\x03loc\x18\x05 \x01(\t\x12\x0b\n\x03rot\x18\x06 \x01(\t\x12\n\n\x02\x64t\x18\x07 \x01(\x02\"\x8e\x01\n\x14MovementInvTimestamp\x12\x0c\n\x04type\x18\x01 \x01(\t\x12\'\n\x03tsc\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12)\n\x05tssrv\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x14\n\x0c\x63haracter_id\x18\x04 \x01(\x05\"-\n\x0fRPCFunctionName\x12\x0c\n\x04type\x18\x01 \x01(\t\x12\x0c\n\x04\x66unc\x18\x02 \x01(\t\";\n\x10ReceivedProperty\x12\x0c\n\x04type\x18\x01 \x01(\t\x12\x0b\n\x03obj\x18\x02 \x01(\t\x12\x0c\n\x04\x66unc\x18\x03 \x01(\t\"\x1e\n\x0fInvalidRepField\x12\x0b\n\x03obj\x18\x01 \x01(\t\"\x8d\x01\n\x0bReceivedRPC\x12\x0c\n\x04type\x18\x01 \x01(\t\x12\x0c\n\x04\x66unc\x18\x02 \x01(\t\x12\x0b\n\x03obj\x18\x03 \x01(\t\x12\x0f\n\x07\x64\x65layed\x18\x04 \x01(\x08\x12\x11\n\tparms_nbr\x18\x05 \x01(\x05\x12\x12\n\nparms_size\x18\x06 \x01(\x05\x12\x0e\n\x06handle\x18\x07 \x01(\x05\x12\r\n\x05input\x18\x08 \x01(\x08\"<\n\x0b\x41\x62ilityFail\x12\x0c\n\x04type\x18\x01 \x01(\t\x12\x0f\n\x07\x61\x62ility\x18\x02 \x01(\t\x12\x0e\n\x06reason\x18\x03 \x01(\t\";\n\x0f\x43onnectionError\x12\x0c\n\x04type\x18\x01 \x01(\t\x12\x0b\n\x03\x65rr\x18\x02 \x01(\x05\x12\r\n\x05\x66\x61tal\x18\x03 \x01(\x08\x62\x06proto3')
 
 
 
@@ -23,6 +23,7 @@ _RINGBUFFERLOG = DESCRIPTOR.message_types_by_name['RingBufferLog']
 _LOGENTRY = DESCRIPTOR.message_types_by_name['LogEntry']
 _PLAYER = DESCRIPTOR.message_types_by_name['Player']
 _GAMEEVENT = DESCRIPTOR.message_types_by_name['GameEvent']
+_PHASE = DESCRIPTOR.message_types_by_name['Phase']
 _MOVEMENT = DESCRIPTOR.message_types_by_name['Movement']
 _WEAPONFIRED = DESCRIPTOR.message_types_by_name['WeaponFired']
 _HEALTHUPDATE = DESCRIPTOR.message_types_by_name['HealthUpdate']
@@ -36,7 +37,6 @@ _HEADER = DESCRIPTOR.message_types_by_name['Header']
 _HEADERIDS = DESCRIPTOR.message_types_by_name['HeaderIDs']
 _HEADERHANDSHAKE = DESCRIPTOR.message_types_by_name['HeaderHandshake']
 _NOTIFICATION = DESCRIPTOR.message_types_by_name['Notification']
-_NOTIFICATIONHEADER = DESCRIPTOR.message_types_by_name['NotificationHeader']
 _EXTRAINFONOTIFICATIONHEADER = DESCRIPTOR.message_types_by_name['ExtraInfoNotificationHeader']
 _SERVERFRAMETIME = DESCRIPTOR.message_types_by_name['ServerFrameTime']
 _BUNCH = DESCRIPTOR.message_types_by_name['Bunch']
@@ -77,6 +77,13 @@ GameEvent = _reflection.GeneratedProtocolMessageType('GameEvent', (_message.Mess
   # @@protoc_insertion_point(class_scope:lyragame.GameEvent)
   })
 _sym_db.RegisterMessage(GameEvent)
+
+Phase = _reflection.GeneratedProtocolMessageType('Phase', (_message.Message,), {
+  'DESCRIPTOR' : _PHASE,
+  '__module__' : 'GameLogs_pb2'
+  # @@protoc_insertion_point(class_scope:lyragame.Phase)
+  })
+_sym_db.RegisterMessage(Phase)
 
 Movement = _reflection.GeneratedProtocolMessageType('Movement', (_message.Message,), {
   'DESCRIPTOR' : _MOVEMENT,
@@ -168,13 +175,6 @@ Notification = _reflection.GeneratedProtocolMessageType('Notification', (_messag
   # @@protoc_insertion_point(class_scope:lyragame.Notification)
   })
 _sym_db.RegisterMessage(Notification)
-
-NotificationHeader = _reflection.GeneratedProtocolMessageType('NotificationHeader', (_message.Message,), {
-  'DESCRIPTOR' : _NOTIFICATIONHEADER,
-  '__module__' : 'GameLogs_pb2'
-  # @@protoc_insertion_point(class_scope:lyragame.NotificationHeader)
-  })
-_sym_db.RegisterMessage(NotificationHeader)
 
 ExtraInfoNotificationHeader = _reflection.GeneratedProtocolMessageType('ExtraInfoNotificationHeader', (_message.Message,), {
   'DESCRIPTOR' : _EXTRAINFONOTIFICATIONHEADER,
@@ -275,61 +275,61 @@ if _descriptor._USE_C_DESCRIPTORS == False:
   _LOGENTRY._serialized_start=162
   _LOGENTRY._serialized_end=302
   _PLAYER._serialized_start=304
-  _PLAYER._serialized_end=338
-  _GAMEEVENT._serialized_start=341
-  _GAMEEVENT._serialized_end=675
-  _MOVEMENT._serialized_start=677
-  _MOVEMENT._serialized_end=745
-  _WEAPONFIRED._serialized_start=748
-  _WEAPONFIRED._serialized_end=912
-  _HEALTHUPDATE._serialized_start=914
-  _HEALTHUPDATE._serialized_end=974
-  _CHEATEVENT._serialized_start=976
-  _CHEATEVENT._serialized_end=1094
-  _STRINGLOG._serialized_start=1096
-  _STRINGLOG._serialized_end=1120
-  _RINGBUFFERPACKETS._serialized_start=1122
-  _RINGBUFFERPACKETS._serialized_end=1222
-  _ADDRESS._serialized_start=1224
-  _ADDRESS._serialized_end=1257
-  _NETWORKSTAT._serialized_start=1260
-  _NETWORKSTAT._serialized_end=1403
-  _PACKET._serialized_start=1406
-  _PACKET._serialized_end=1750
-  _HEADER._serialized_start=1752
-  _HEADER._serialized_end=1872
-  _HEADERIDS._serialized_start=1874
-  _HEADERIDS._serialized_end=1960
-  _HEADERHANDSHAKE._serialized_start=1963
-  _HEADERHANDSHAKE._serialized_end=2119
-  _NOTIFICATION._serialized_start=2122
-  _NOTIFICATION._serialized_end=2372
-  _NOTIFICATIONHEADER._serialized_start=2374
-  _NOTIFICATIONHEADER._serialized_end=2440
-  _EXTRAINFONOTIFICATIONHEADER._serialized_start=2442
-  _EXTRAINFONOTIFICATIONHEADER._serialized_end=2507
-  _SERVERFRAMETIME._serialized_start=2509
-  _SERVERFRAMETIME._serialized_end=2555
-  _BUNCH._serialized_start=2558
-  _BUNCH._serialized_end=3074
-  _BUNCHACTORCHANNEL._serialized_start=3077
-  _BUNCHACTORCHANNEL._serialized_end=3249
-  _CONTROLCHANNEL._serialized_start=3251
-  _CONTROLCHANNEL._serialized_end=3302
-  _MOVEMENTSRVRCVD._serialized_start=3305
-  _MOVEMENTSRVRCVD._serialized_end=3448
-  _MOVEMENTINVTIMESTAMP._serialized_start=3451
-  _MOVEMENTINVTIMESTAMP._serialized_end=3593
-  _RPCFUNCTIONNAME._serialized_start=3595
-  _RPCFUNCTIONNAME._serialized_end=3640
-  _RECEIVEDPROPERTY._serialized_start=3642
-  _RECEIVEDPROPERTY._serialized_end=3701
-  _INVALIDREPFIELD._serialized_start=3703
-  _INVALIDREPFIELD._serialized_end=3733
-  _RECEIVEDRPC._serialized_start=3736
-  _RECEIVEDRPC._serialized_end=3877
-  _ABILITYFAIL._serialized_start=3879
-  _ABILITYFAIL._serialized_end=3939
-  _CONNECTIONERROR._serialized_start=3941
-  _CONNECTIONERROR._serialized_end=4000
+  _PLAYER._serialized_end=355
+  _GAMEEVENT._serialized_start=358
+  _GAMEEVENT._serialized_end=732
+  _PHASE._serialized_start=734
+  _PHASE._serialized_end=791
+  _MOVEMENT._serialized_start=793
+  _MOVEMENT._serialized_end=861
+  _WEAPONFIRED._serialized_start=864
+  _WEAPONFIRED._serialized_end=1028
+  _HEALTHUPDATE._serialized_start=1030
+  _HEALTHUPDATE._serialized_end=1090
+  _CHEATEVENT._serialized_start=1093
+  _CHEATEVENT._serialized_end=1227
+  _STRINGLOG._serialized_start=1229
+  _STRINGLOG._serialized_end=1253
+  _RINGBUFFERPACKETS._serialized_start=1255
+  _RINGBUFFERPACKETS._serialized_end=1355
+  _ADDRESS._serialized_start=1357
+  _ADDRESS._serialized_end=1390
+  _NETWORKSTAT._serialized_start=1393
+  _NETWORKSTAT._serialized_end=1536
+  _PACKET._serialized_start=1539
+  _PACKET._serialized_end=1919
+  _HEADER._serialized_start=1921
+  _HEADER._serialized_end=2041
+  _HEADERIDS._serialized_start=2043
+  _HEADERIDS._serialized_end=2152
+  _HEADERHANDSHAKE._serialized_start=2155
+  _HEADERHANDSHAKE._serialized_end=2311
+  _NOTIFICATION._serialized_start=2314
+  _NOTIFICATION._serialized_end=2565
+  _EXTRAINFONOTIFICATIONHEADER._serialized_start=2567
+  _EXTRAINFONOTIFICATIONHEADER._serialized_end=2632
+  _SERVERFRAMETIME._serialized_start=2634
+  _SERVERFRAMETIME._serialized_end=2680
+  _BUNCH._serialized_start=2683
+  _BUNCH._serialized_end=3199
+  _BUNCHACTORCHANNEL._serialized_start=3202
+  _BUNCHACTORCHANNEL._serialized_end=3374
+  _CONTROLCHANNEL._serialized_start=3376
+  _CONTROLCHANNEL._serialized_end=3427
+  _MOVEMENTSRVRCVD._serialized_start=3430
+  _MOVEMENTSRVRCVD._serialized_end=3573
+  _MOVEMENTINVTIMESTAMP._serialized_start=3576
+  _MOVEMENTINVTIMESTAMP._serialized_end=3718
+  _RPCFUNCTIONNAME._serialized_start=3720
+  _RPCFUNCTIONNAME._serialized_end=3765
+  _RECEIVEDPROPERTY._serialized_start=3767
+  _RECEIVEDPROPERTY._serialized_end=3826
+  _INVALIDREPFIELD._serialized_start=3828
+  _INVALIDREPFIELD._serialized_end=3858
+  _RECEIVEDRPC._serialized_start=3861
+  _RECEIVEDRPC._serialized_end=4002
+  _ABILITYFAIL._serialized_start=4004
+  _ABILITYFAIL._serialized_end=4064
+  _CONNECTIONERROR._serialized_start=4066
+  _CONNECTIONERROR._serialized_end=4125
 # @@protoc_insertion_point(module_scope)

@@ -1,6 +1,6 @@
 import pandas as pd
 from typing import List, Dict, Any, Optional
-from . import GameLogs_pb2 as pb
+import GameLogs_pb2 as pb
 
 
 # -------------------------

@@ -11,7 +11,7 @@ A Python utility to parse Unreal Engine style `RingBufferLog` protobuf binary fi
   - [Load a binary log](#load-a-binary-log)  
   - [Available Parsing Modes](#available-parsing-modes)  
   - [Flattening Nested Bunches](#flattening-nested-bunches)  
-  - [Filtered Bunches](#filtered-bunches)  
+  <!-- - [Filtered Bunches](#filtered-bunches)   -->
 - [Extending the Parser](#extending-the-parser)  
 - [Examples](#examples)  
 - [Command-Line Interface (CLI)](#command-line-interface-cli)  
@@ -22,21 +22,35 @@ A Python utility to parse Unreal Engine style `RingBufferLog` protobuf binary fi
 
 ## Installation
 
-1. Compile your protobuf file (`lyragame.proto`) to Python:
-```
-protoc --python_out=. lyragame.proto
-```
+1. Git clone <url_repo>
 2. Install Python dependencies:
 ```
 pip install pandas protobuf
 ```
-3. Place the generated `lyragame_pb2.py` in the same folder as the parser module.
-
----
 
 ## Usage
 
-### Load a binary log
+### Load a binary log to python dataframes
+
+1) import the module
+```
+from proto_parser.parser_utils import RingBufferParser
+```
+
+Make sure it is in the import path. You can add the module path to the import path with: 
+```
+import sys, os
+sys.path.append(os.path.abspath("../"))
+```
+
+2) Load from a specific file to a dataframe
+```
+path = "path/to/protobuf/logs.bin"
+parser = RingBufferParser.from_file(path)
+df_logs = parser.to_dataframe()
+```
+
+It is also possible to apply a filter to the logs loaded (see below).
 
 
 ---
@@ -58,7 +72,8 @@ You can select what to extract with the `mode` argument:
 | `packet_notification_header` | Notification headers from packets |
 | `packet_connection_error` | ConnectionError from packets |
 | `packet_bunches` | Flattened `bunches` inside packets |
-| `packet_bunches_filtered:<rule>` | Flattened `bunches` with a filter rule (e.g., `bopen=True`) |
+<!-- not working properly yet -->
+<!-- | `packet_bunches_filtered:<rule>` | Flattened `bunches` with a filter rule (e.g., `bopen=True`) | -->
 
 ---
 
@@ -77,7 +92,7 @@ ts | ind | frame | bunch_bopen | bunch_bclose | bunch_name | bunch_index
 
 ---
 
-### Filtered Bunches
+<!-- ### Filtered Bunches
 
 You can filter bunches based on field values:
 
@@ -88,7 +103,7 @@ df_filtered = parser.to_dataframe("packet_bunches_filtered:bopen=True")
 #### Only bunches for PlayerA
 ```
 df_filtered = parser.to_dataframe("packet_bunches_filtered:name=PlayerA")
-```
+``` -->
 
 
 *(Future extension: support multiple filters, comparison operators, partial string matches)*
@@ -134,28 +149,29 @@ Flatten all bunches
 ```
 df_bunches = parser.to_dataframe("packet_bunches")
 ```
-Filtered bunches: only open bunches
+<!-- Not working properly yet -->
+<!-- Filtered bunches: only open bunches
 ```
 df_filtered = parser.to_dataframe("packet_bunches_filtered:bopen=True")
 ```
----
+--- -->
 
 ## Command-Line Interface (CLI)
 
 You can also run the parser from the command line if a CLI script is added:
 
 ```
-python parse_log.py <binary_file> --mode <mode> --output <csv_file>
+python parser_cli.py <binary_file> --mode <mode> --output <csv_file>
 ```
 Example:
 Flatten all bunches into CSV
 ```
-python parse_log.py ringbuffer_log.bin --mode packet_bunches --output bunches.csv
+python parser_cli.py ringbuffer_log.bin --mode packet_bunches --output bunches.csv
 ```
-Filtered bunches
+<!-- Filtered bunches
 ```
-python parse_log.py ringbuffer_log.bin --mode packet_bunches_filtered:bopen=True --output bunches_open.csv
-```
+python parser_cli.py ringbuffer_log.bin --mode packet_bunches_filtered:bopen=True --output bunches_open.csv
+``` -->
 
 ---
 
