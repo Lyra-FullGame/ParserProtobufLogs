@@ -21,7 +21,7 @@ message LogEntry {
 }
 
 message Player {
-  uint32 id = 1;
+  uint32 player_id = 1;
   string name = 2;
   string ip_port = 3;
 }
@@ -51,14 +51,24 @@ message Phase {
     optional bool start = 2;    // Starting or ending phase
 }
 
+
+message MouseUpdate {
+    float delta_x = 1;  // Pitch
+    float delta_y = 2;  // Yaw (in UE -Yaw)
+}
+
 message Movement {
   int32 player_id = 1;
   float dS = 2;
 
   // Position vectors
-  repeated float old = 3;  // OldLocation (X, Y, Z)
-  repeated float new_ = 4; // NewLocation (X, Y, Z) — can't use "new" (reserved word)
+  // repeated float old = 3;  // OldLocation (X, Y, Z)
+  repeated float location = 4; // NewLocation (X, Y, Z) — can't use "new" (reserved word)
+  repeated float rotation = 5; // (Pitch, Yaw, Roll)
+
+  optional MouseUpdate mouse_update = 6;
 }
+
 
 message WeaponFired {
     int32 player_id = 1;    // player id
@@ -67,8 +77,9 @@ message WeaponFired {
     float dist = 4;         // distance to target
     int32 target_id = 5;    // actor hit name
     string bone = 6;        // bone hit
-    bool blind = 7;         // blind shot?
+    bool is_blind = 7;         // blind shot?
     string weapon = 8;      // weapon name
+    repeated int32 visible_players = 9; 
 }
 
 message HealthUpdate {
@@ -79,12 +90,11 @@ message HealthUpdate {
 
 message CheatEvent {
     int32 cheater_id = 1;
-    int32 target_id = 2;
+    optional int32 target_id = 2;
     string type = 3;
-    optional bool start = 4; // using optional to force to set to either true or false (otherwise protobuf only set when false)
-    float dur = 5;
-    int32 out = 6;          // outgoing loss
-    int32 in_ = 7;           // incoming loss, don' use in for analysis in python (as in is a keyword in python)
+    bool start = 4;
+    optional float dur = 5;
+    optional int32 out = 6;          // outgoing loss    optional int32 in_ = 7;           // incoming loss, don' use in for analysis in python (as in is a keyword in python)
 }
 
 message StringLog {
@@ -99,7 +109,7 @@ message RingBufferPackets {
 }
 
 message Address {
-  uint32 id = 1;
+  uint32 address_id = 1;
   string ip = 2;
 }
 
@@ -139,8 +149,8 @@ message HeaderIDs {
     uint32 sessionid = 1;
     uint32 clientid = 2;
     int32 ipaddress = 3;    // if incoming, the IP address of the sender, else the IP address of the receiver
-    bytes hash_data = 4;    // hash of the packet data
-    string stringaddress = 5;
+    // bytes hash_data = 4;    // hash of the packet data
+    // string stringaddress = 5;
 }
 
 message HeaderHandshake {
@@ -218,7 +228,6 @@ message MovementInvTimestamp {
     string type = 1;
     google.protobuf.Timestamp tsc = 2;   // client timestamp
     google.protobuf.Timestamp tssrv = 3; // server timestamp
-    int32 character_id = 4; // character name
 }
 
 message RPCFunctionName {
