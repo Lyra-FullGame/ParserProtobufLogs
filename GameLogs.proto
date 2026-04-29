@@ -20,10 +20,16 @@ message LogEntry {
     }
 }
 
+message Address {
+  uint32 address_id = 1;
+  string ip = 2;
+}
+
 message Player {
   uint32 player_id = 1;
   string name = 2;
   string ip_port = 3;
+  bool update_ip_port = 4; // True: already existing player, but ip:port combination updated
 }
 
 message GameEvent {
@@ -106,11 +112,6 @@ message RingBufferPackets {
     int32 head = 2;
     int32 tail = 3;
     repeated Packet packets = 4;
-}
-
-message Address {
-  uint32 address_id = 1;
-  string ip = 2;
 }
 
 message NetworkStat {
