@@ -20,18 +20,6 @@ message LogEntry {
     }
 }
 
-message Address {
-  uint32 address_id = 1;
-  string ip = 2;
-}
-
-message Player {
-  uint32 player_id = 1;
-  string name = 2;
-  string ip_port = 3;
-  bool update_ip_port = 4; // True: already existing player, but ip:port combination updated
-}
-
 message GameEvent {
     // see if we move the Any to oneof with exhaustively listing the types
     // Any is slighty larger to store 
@@ -52,6 +40,19 @@ message GameEvent {
     int32 frame = 10;   // frame counter
 } 
 
+message Address {
+  uint32 address_id = 1;
+  string ip = 2;
+}
+
+
+message Player {
+  uint32 player_id = 1;
+  string name = 2;
+  string ip_port = 3;
+  bool update_ip_port = 4; // True: already existing player, but ip:port combination updated
+}
+
 message Phase {
     string phase_name = 1;       // Name of the phase
     optional bool start = 2;    // Starting or ending phase
@@ -59,18 +60,19 @@ message Phase {
 
 
 message MouseUpdate {
-    float delta_x = 1;  // Pitch
-    float delta_y = 2;  // Yaw (in UE -Yaw)
+    float delta_x = 1;
+    float delta_y = 2;
 }
 
 message Movement {
   int32 player_id = 1;
   float dS = 2;
+  float ts_client = 3; // client timestamp, only clientside to correlate with timestamp in movement packets in packets
 
   // Position vectors
   // repeated float old = 3;  // OldLocation (X, Y, Z)
-  repeated float location = 4; // NewLocation (X, Y, Z) — can't use "new" (reserved word)
-  repeated float rotation = 5; // (Pitch, Yaw, Roll)
+  repeated float new_location = 4; // NewLocation (X, Y, Z) — can't use "new" (reserved word)
+  repeated float new_rotation = 5; // (Pitch, Yaw, Roll)
 
   optional MouseUpdate mouse_update = 6;
 }
@@ -79,13 +81,14 @@ message Movement {
 message WeaponFired {
     int32 player_id = 1;    // player id
     bool ot = 2;            // on target
-    google.protobuf.Timestamp time = 3;     // time since event or since start
+    float time = 3;     // time since event or since start
     float dist = 4;         // distance to target
     int32 target_id = 5;    // actor hit name
     string bone = 6;        // bone hit
-    bool is_blind = 7;         // blind shot?
+    bool blind = 7;         // blind shot?
     string weapon = 8;      // weapon name
     repeated int32 visible_players = 9; 
+    int32 cartridge_id = 10; // unique id, to track events from client to server
 }
 
 message HealthUpdate {
@@ -96,11 +99,12 @@ message HealthUpdate {
 
 message CheatEvent {
     int32 cheater_id = 1;
-    optional int32 target_id = 2;
+    int32 target_id = 2;
     string type = 3;
-    bool start = 4;
-    optional float dur = 5;
-    optional int32 out = 6;          // outgoing loss    optional int32 in_ = 7;           // incoming loss, don' use in for analysis in python (as in is a keyword in python)
+    optional bool start = 4; // using optional to force to set to either true or false (otherwise protobuf only set when false)
+    float dur = 5;
+    int32 out = 6;          // outgoing loss
+    int32 in_ = 7;           // incoming loss, don' use in for analysis in python (as in is a keyword in python)
 }
 
 message StringLog {
@@ -113,6 +117,8 @@ message RingBufferPackets {
     int32 tail = 3;
     repeated Packet packets = 4;
 }
+
+
 
 message NetworkStat {
     google.protobuf.Timestamp ts = 1;  // timestamp
@@ -150,7 +156,7 @@ message HeaderIDs {
     uint32 sessionid = 1;
     uint32 clientid = 2;
     int32 ipaddress = 3;    // if incoming, the IP address of the sender, else the IP address of the receiver
-    // bytes hash_data = 4;    // hash of the packet data
+    bytes hash_data = 4;    // hash of the packet data
     // string stringaddress = 5;
 }
 
@@ -168,7 +174,6 @@ message Notification {
     string type = 1;
     int32 seq = 2;             // Sequence Number
     int32 acked_seq = 3;        // AckedSeq Number
-    string address = 4;     // ip address
 
     // below extra optional fields
     optional ExtraInfoNotificationHeader extra_info_header = 5;
@@ -217,7 +222,7 @@ message ControlChannel {
 
 message MovementSrvRcvd {
     string type = 1;
-    google.protobuf.Timestamp tsc = 2;
+    float ts_client = 2;
     string accel = 3;
     string velocity = 4;
     string loc = 5;
@@ -227,8 +232,8 @@ message MovementSrvRcvd {
 
 message MovementInvTimestamp {
     string type = 1;
-    google.protobuf.Timestamp tsc = 2;   // client timestamp
-    google.protobuf.Timestamp tssrv = 3; // server timestamp
+    float ts_client = 2;   // client timestamp
+    float ts_server = 3; // server timestamp
 }
 
 message RPCFunctionName {
