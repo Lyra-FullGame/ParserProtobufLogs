@@ -100,7 +100,8 @@ message CheatEvent {
     string type = 3;
     bool start = 4;
     optional float dur = 5;
-    optional int32 out = 6;          // outgoing loss    optional int32 in_ = 7;           // incoming loss, don' use in for analysis in python (as in is a keyword in python)
+    optional int32 out = 6;          // outgoing loss    
+    optional int32 in_ = 7;           // incoming loss, don' use in for analysis in python (as in is a keyword in python)
 }
 
 message StringLog {
