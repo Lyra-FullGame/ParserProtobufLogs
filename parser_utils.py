@@ -30,7 +30,7 @@ def protobuf_to_dict(msg) -> dict:
         is_present = name in present_fields
 
         # Repeated fields
-        if field.label == FieldDescriptor.LABEL_REPEATED:
+        if field.is_repeated:
             value = getattr(msg, name)
             if field.type == FieldDescriptor.TYPE_MESSAGE:
                 out[name] = [protobuf_to_dict(v) for v in value]
@@ -84,7 +84,7 @@ def flatten_packet_bunches(packet_dict: dict, bunch_msg_type=None) -> list[dict]
             for field in bunch_msg_type.DESCRIPTOR.fields:
                 fname = field.name
                 if fname not in b:
-                    if field.label != FieldDescriptor.LABEL_OPTIONAL:
+                    if field._field.label == FieldDescriptor.LABEL_REPEATED:
                         if field.type in (FieldDescriptor.TYPE_INT32, FieldDescriptor.TYPE_INT64,
                                           FieldDescriptor.TYPE_UINT32, FieldDescriptor.TYPE_UINT64,
                                           FieldDescriptor.TYPE_FLOAT, FieldDescriptor.TYPE_DOUBLE):
